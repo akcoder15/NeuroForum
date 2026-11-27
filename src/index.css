@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic.css');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Global Selection styling from Design HTML selection rules */
+::selection {
+  background-color: #9C8EB9 !important;
+  color: #ffffff !important;
+}
+
+/* Global resets for calm, sensory-friendly reading experience */
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+/* Max reading container width constraints */
+.reading-container {
+  max-width: 700px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* THEMES SPECIFICATION */
+
+/* 1. Pastel Cream Theme (Default) */
+body.theme-pastel_cream {
+  background-color: #F6F5E9;
+  color: #2B2F23;
+}
+.theme-pastel_cream .app-header {
+  background-color: #EFF0E3;
+  border-bottom: 1px solid #DFE0D2;
+}
+.theme-pastel_cream .forum-card {
+  background-color: #EFF0E3;
+  border: 1px solid #DFE0D2;
+  color: #2B2F23;
+}
+.theme-pastel_cream .accent-btn {
+  background-color: #4A5B44;
+  color: #F6F5E9;
+}
+.theme-pastel_cream .accent-btn:hover {
+  background-color: #3b4937;
+}
+.theme-pastel_cream .secondary-btn {
+  background-color: #EFF0E3;
+  border: 1px solid #DFE0D2;
+  color: #4A5B44;
+}
+.theme-pastel_cream .secondary-btn:hover {
+  background-color: #DFE0D2;
+}
+.theme-pastel_cream .warning-banner {
+  background-color: #9C8EB9;
+  color: #EFF0E3;
+}
+.theme-pastel_cream .soft-border {
+  border-color: #DFE0D2;
+}
+.theme-pastel_cream .active-pill {
+  background-color: #4A5B44;
+  color: #F6F5E9;
+}
+.theme-pastel_cream .inactive-pill {
+  background-color: #EFF0E3;
+  color: #2B2F23;
+  border: 1px solid #DFE0D2;
+}
+.theme-pastel_cream input, .theme-pastel_cream textarea, .theme-pastel_cream select {
+  background-color: #EFF0E3;
+  border: 1px solid #DFE0D2;
+  color: #2B2F23;
+}
+.theme-pastel_cream input:focus, .theme-pastel_cream textarea:focus, .theme-pastel_cream select:focus {
+  outline: 2px solid #4A5B44;
+}
+
+/* 2. Charcoal Dark Theme */
+body.theme-dark_charcoal {
+  background-color: #1A1C16;
+  color: #ECEBE0;
+}
+.theme-dark_charcoal .app-header {
+  background-color: #242820;
+  border-bottom: 1px solid #32382C;
+}
+.theme-dark_charcoal .forum-card {
+  background-color: #242820;
+  border: 1px solid #32382C;
+  color: #ECEBE0;
+}
+.theme-dark_charcoal .accent-btn {
+  background-color: #98A890;
+  color: #1A1C16;
+}
+.theme-dark_charcoal .accent-btn:hover {
+  background-color: #82927b;
+}
+.theme-dark_charcoal .secondary-btn {
+  background-color: #242820;
+  border: 1px solid #32382C;
+  color: #98A890;
+}
+.theme-dark_charcoal .secondary-btn:hover {
+  background-color: #32382C;
+}
+.theme-dark_charcoal .warning-banner {
+  background-color: #3b3054;
+  color: #ECEBE0;
+}
+.theme-dark_charcoal .soft-border {
+  border-color: #32382C;
+}
+.theme-dark_charcoal .active-pill {
+  background-color: #98A890;
+  color: #1A1C16;
+}
+.theme-dark_charcoal .inactive-pill {
+  background-color: #242820;
+  color: #ECEBE0;
+  border: 1px solid #32382C;
+}
+.theme-dark_charcoal input, .theme-dark_charcoal textarea, .theme-dark_charcoal select {
+  background-color: #242820;
+  border: 1px solid #32382C;
+  color: #ECEBE0;
+}
+.theme-dark_charcoal input:focus, .theme-dark_charcoal textarea:focus, .theme-dark_charcoal select:focus {
+  outline: 2px solid #98A890;
+}
+
+/* 3. High Contrast Theme */
+body.theme-high_contrast {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+.theme-high_contrast .app-header {
+  background-color: #FFFFFF;
+  border-bottom: 2px solid #000000;
+}
+.theme-high_contrast .forum-card {
+  background-color: #FFFFFF;
+  border: 2px solid #000000;
+  color: #000000;
+}
+.theme-high_contrast .accent-btn {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+}
+.theme-high_contrast .accent-btn:hover {
+  background-color: #333333;
+}
+.theme-high_contrast .secondary-btn {
+  background-color: #FFFFFF;
+  border: 2px solid #000000;
+  color: #000000;
+}
+.theme-high_contrast .secondary-btn:hover {
+  background-color: #EEEEEE;
+}
+.theme-high_contrast .warning-banner {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+.theme-high_contrast .soft-border {
+  border-color: #000000;
+}
+.theme-high_contrast .active-pill {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+}
+.theme-high_contrast .inactive-pill {
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 2px solid #000000;
+}
+.theme-high_contrast input, .theme-high_contrast textarea, .theme-high_contrast select {
+  background-color: #FFFFFF;
+  border: 2px solid #000000;
+  color: #000000;
+}
+.theme-high_contrast input:focus, .theme-high_contrast textarea:focus, .theme-high_contrast select:focus {
+  outline: 3px solid #000000;
+}
+
+
+/* FONTS SPECIFICATION */
+
+body.font-system_sans {
+  font-family: var(--font-sans);
+}
+
+body.font-open_dyslexic,
+body.font-open_dyslexic * {
+  font-family: "OpenDyslexic", "Comic Sans MS", "Chalkboard SE", sans-serif !important;
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+}
+
+body.font-bionic_reading {
+  font-family: var(--font-sans);
+}
+
+
+/* TOTAL MOTION SUPPRESSOR */
+
+body.motion-disabled, 
+body.motion-disabled *,
+body.motion-disabled *::before,
+body.motion-disabled *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* SENSORY AIDS & SHIELDS */
+
+.gif-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.gif-frozen {
+  filter: grayscale(10%) contrast(90%);
+}
+
+.gif-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+/* Focus outline helpers */
+*:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}

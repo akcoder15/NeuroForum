@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile collection",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "password_hash": { "type": "string" },
+        "created_at": { "type": "string" },
+        "communication_bio": { "type": "string" },
+        "trust_level": { "type": "number" }
+      },
+      "required": ["user_id", "username", "email", "password_hash", "created_at"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "User login session tokens",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "expiresAt", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Discussion category categories",
+      "type": "object",
+      "properties": {
+        "category_id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "required": ["category_id", "title", "description", "slug"]
+    },
+    "Thread": {
+      "title": "Thread",
+      "description": "Discussion forum thread",
+      "type": "object",
+      "properties": {
+        "thread_id": { "type": "string" },
+        "category_id": { "type": "string" },
+        "creator_id": { "type": "string" },
+        "title": { "type": "string" },
+        "created_at": { "type": "string" },
+        "is_pinned": { "type": "boolean" },
+        "content_warning_tag": { "type": "string" }
+      },
+      "required": ["thread_id", "category_id", "creator_id", "title", "created_at", "is_pinned"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Thread posts/comments",
+      "type": "object",
+      "properties": {
+        "post_id": { "type": "string" },
+        "thread_id": { "type": "string" },
+        "author_id": { "type": "string" },
+        "parent_id": { "type": "string" },
+        "raw_content": { "type": "string" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["post_id", "thread_id", "author_id", "raw_content", "created_at"]
+    },
+    "UserAccessibilitySettings": {
+      "title": "UserAccessibilitySettings",
+      "description": "Sensory and accessibility controls",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "theme_mode": { "type": "string" },
+        "font_style": { "type": "string" },
+        "disable_animations": { "type": "boolean" },
+        "enable_pagination": { "type": "boolean" }
+      },
+      "required": ["user_id", "theme_mode", "font_style", "disable_animations", "enable_pagination"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time sensory chat messages",
+      "type": "object",
+      "properties": {
+        "message_id": { "type": "string" },
+        "category_id": { "type": "string" },
+        "author_id": { "type": "string" },
+        "raw_content": { "type": "string" },
+        "created_at": { "type": "string" },
+        "tag": { "type": "string" }
+      },
+      "required": ["message_id", "category_id", "author_id", "raw_content", "created_at"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Session tokens"
+    },
+    "categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Discussion categories"
+    },
+    "threads/{threadId}": {
+      "schema": "Thread",
+      "description": "Discussions"
+    },
+    "posts/{postId}": {
+      "schema": "Post",
+      "description": "Replies"
+    },
+    "user_accessibility_settings/{userId}": {
+      "schema": "UserAccessibilitySettings",
+      "description": "User display styles"
+    },
+    "chat_messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Chat feed"
+    }
+  }
+}

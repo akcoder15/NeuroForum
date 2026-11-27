@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Session token permissions
+    match /sessions/{sessionId} {
+      allow read, write: if true;
+    }
+    
+    // User profiles
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Categories
+    match /categories/{categoryId} {
+      allow read, write: if true;
+    }
+
+    // Accessibility settings
+    match /user_accessibility_settings/{userId} {
+      allow read, write: if true;
+    }
+
+    // Discussion threads
+    match /threads/{threadId} {
+      allow read, write: if true;
+    }
+
+    // Replies and comments
+    match /posts/{postId} {
+      allow read, write: if true;
+    }
+
+    // Chat messages
+    match /chat_messages/{messageId} {
+      allow read, write: if true;
+    }
+    
+    // Global fallback default-deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
