@@ -1,4 +1,4 @@
-name: Deploy NeuroForum to GitHub Pages
+name: Deploy Vite app to GitHub Pages
 
 on:
   push:
@@ -19,23 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v6
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
-
+          node-version: 24
+          cache: "npm"
       - name: Install dependencies
-        run: npm install
-
+        run: npm ci
       - name: Build
         run: npm run build
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
