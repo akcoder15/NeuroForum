@@ -30,6 +30,7 @@ jobs:
         run: npm run build
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_BASE_PATH: "/NeuroForum/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
