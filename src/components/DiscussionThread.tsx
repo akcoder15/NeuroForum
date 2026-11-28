@@ -36,7 +36,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`/api/posts/${encodeURIComponent(postId)}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/posts/${encodeURIComponent(postId)}`, {
         method: "DELETE",
         headers
       });
@@ -85,7 +85,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`/api/posts?thread_id=${threadId}`, { headers });
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/posts?thread_id=${threadId}`, { headers });
         if (response.ok && isMounted) {
           const data = await response.json();
           setThread(data.thread);
@@ -125,7 +125,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch("/api/posts/new", {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/posts/new`, {
         method: "POST",
         headers,
         body: JSON.stringify({

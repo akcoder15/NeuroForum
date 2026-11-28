@@ -165,10 +165,47 @@ async function seedCategories() {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
+
+  const configuredOrigins = (process.env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+  if (process.env.APP_URL) {
+    configuredOrigins.push(process.env.APP_URL.trim().replace(/\/+$/, ""));
+  }
+
+  app.use((req, res, next) => {
+    const requestOrigin = req.headers.origin?.replace(/\/+$/, "");
+    if (requestOrigin) {
+      const isLocalDevOrigin =
+        process.env.NODE_ENV !== "production" &&
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(requestOrigin);
+
+      if (configuredOrigins.includes(requestOrigin) || isLocalDevOrigin) {
+        res.setHeader("Access-Control-Allow-Origin", requestOrigin);
+        res.setHeader("Vary", "Origin");
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.setHeader("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,DELETE,OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization,x-session-token");
+      }
+    }
+
+    if (req.method === "OPTIONS") {
+      res.status(204).end();
+      return;
+    }
+
+    next();
+  });
 
   app.use(express.json());
   app.use(cookieParser());
+
+  app.get("/api/health", (_req, res) => {
+    res.json({ status: "ok", timestamp: new Date().toISOString() });
+  });
 
   // Seed categories on server startup
   await seedCategories();

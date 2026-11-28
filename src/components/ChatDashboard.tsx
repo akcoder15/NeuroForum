@@ -41,7 +41,7 @@ export const ChatDashboard: React.FC = () => {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`/api/chat/${encodeURIComponent(messageId)}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/chat/${encodeURIComponent(messageId)}`, {
         method: "DELETE",
         headers
       });
@@ -81,7 +81,7 @@ export const ChatDashboard: React.FC = () => {
   useEffect(() => {
     async function fetchCategories() {
       try {
-        const response = await fetch("/api/categories");
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/categories`);
         if (response.ok) {
           const data = await response.json();
           setCategories(data);
@@ -113,7 +113,7 @@ export const ChatDashboard: React.FC = () => {
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`/api/chat?category=${activeCategory?.category_id}`, { headers });
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/chat?category=${activeCategory?.category_id}`, { headers });
         if (response.ok && isMounted) {
           const data = await response.json();
           setMessages(data || []);
@@ -162,7 +162,7 @@ export const ChatDashboard: React.FC = () => {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch("/api/chat/new", {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/chat/new`, {
         method: "POST",
         headers,
         body: JSON.stringify({

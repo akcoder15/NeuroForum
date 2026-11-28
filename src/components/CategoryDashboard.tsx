@@ -33,7 +33,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
   useEffect(() => {
     async function loadCategories() {
       try {
-        const response = await fetch("/api/categories");
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/categories`);
         if (response.ok) {
           const data = await response.json();
           setCategories(data);
@@ -60,7 +60,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`/api/threads?category=${activeCategory?.category_id}&page=${currentPage}`, { headers });
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/threads?category=${activeCategory?.category_id}&page=${currentPage}`, { headers });
         if (response.ok) {
           const data = await response.json();
           setThreads(data.threads || []);
@@ -99,7 +99,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch("/api/threads/new", {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/threads/new`, {
         method: "POST",
         headers,
         body: JSON.stringify({
@@ -123,7 +123,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
       
       // Reload threads
       setCurrentPage(1);
-      const threadsResp = await fetch(`/api/threads?category=${activeCategory?.category_id}&page=1`, { headers });
+      const threadsResp = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/threads?category=${activeCategory?.category_id}&page=1`, { headers });
       if (threadsResp.ok) {
         const d = await threadsResp.json();
         setThreads(d.threads || []);
