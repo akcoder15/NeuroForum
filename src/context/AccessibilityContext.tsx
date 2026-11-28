@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { User, UserAccessibilitySettings } from "../types";
+import { apiUrl } from "../utils/apiUrl";
 
 interface AccessibilityContextProps {
   user: User | null;
@@ -35,7 +36,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/me`, { headers });
+        const response = await fetch(apiUrl("/api/me"), { headers });
         if (response.ok) {
           const data = await response.json();
           if (data.user) {
@@ -84,7 +85,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       localStorage.removeItem("session_token");
       setUser(null);
 
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/auth/login`, {
+      const response = await fetch(apiUrl("/api/auth/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -109,7 +110,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       localStorage.removeItem("session_token");
       setUser(null);
 
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/auth/register`, {
+      const response = await fetch(apiUrl("/api/auth/register"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, email, password, communication_bio })
@@ -135,7 +136,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/auth/logout`, { method: "POST", headers });
+      await fetch(apiUrl("/api/auth/logout"), { method: "POST", headers });
       localStorage.removeItem("session_token");
       setUser(null);
       setSettings(defaultSettings);
@@ -152,7 +153,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/user/settings`, {
+      const response = await fetch(apiUrl("/api/user/settings"), {
         method: "PATCH",
         headers,
         body: JSON.stringify(settingsPatch)

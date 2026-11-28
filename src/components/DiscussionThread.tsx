@@ -3,6 +3,7 @@ import { useAccessibility } from "../context/AccessibilityContext";
 import { renderBionicReading } from "../utils/bionic";
 import { GifPlayer } from "./GifPlayer";
 import { Thread, Post } from "../types";
+import { apiUrl } from "../utils/apiUrl";
 import { ChevronLeft, MessageSquare, Reply, CornerDownRight, Award, AlertCircle, Trash2 } from "lucide-react";
 
 interface DiscussionThreadProps {
@@ -36,7 +37,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/posts/${encodeURIComponent(postId)}`, {
+      const response = await fetch(apiUrl(`/api/posts/${encodeURIComponent(postId)}`), {
         method: "DELETE",
         headers
       });
@@ -85,7 +86,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/posts?thread_id=${threadId}`, { headers });
+        const response = await fetch(apiUrl(`/api/posts?thread_id=${threadId}`), { headers });
         if (response.ok && isMounted) {
           const data = await response.json();
           setThread(data.thread);
@@ -125,7 +126,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/posts/new`, {
+      const response = await fetch(apiUrl("/api/posts/new"), {
         method: "POST",
         headers,
         body: JSON.stringify({

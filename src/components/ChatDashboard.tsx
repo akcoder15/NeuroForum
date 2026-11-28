@@ -3,6 +3,7 @@ import { useAccessibility } from "../context/AccessibilityContext";
 import { renderBionicReading } from "../utils/bionic";
 import { GifPlayer } from "./GifPlayer";
 import { Category } from "../types";
+import { apiUrl } from "../utils/apiUrl";
 import { Send, Hash, Award, HelpCircle, Tag, MessageCircle, Trash2 } from "lucide-react";
 
 interface ChatMessage {
@@ -41,7 +42,7 @@ export const ChatDashboard: React.FC = () => {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/chat/${encodeURIComponent(messageId)}`, {
+      const response = await fetch(apiUrl(`/api/chat/${encodeURIComponent(messageId)}`), {
         method: "DELETE",
         headers
       });
@@ -81,7 +82,7 @@ export const ChatDashboard: React.FC = () => {
   useEffect(() => {
     async function fetchCategories() {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/categories`);
+        const response = await fetch(apiUrl("/api/categories"));
         if (response.ok) {
           const data = await response.json();
           setCategories(data);
@@ -113,7 +114,7 @@ export const ChatDashboard: React.FC = () => {
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/chat?category=${activeCategory?.category_id}`, { headers });
+        const response = await fetch(apiUrl(`/api/chat?category=${activeCategory?.category_id}`), { headers });
         if (response.ok && isMounted) {
           const data = await response.json();
           setMessages(data || []);
@@ -162,7 +163,7 @@ export const ChatDashboard: React.FC = () => {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/chat/new`, {
+      const response = await fetch(apiUrl("/api/chat/new"), {
         method: "POST",
         headers,
         body: JSON.stringify({

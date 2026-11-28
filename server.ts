@@ -166,37 +166,22 @@ async function seedCategories() {
 async function startServer() {
   const app = express();
 
-  const allowedOrigins = new Set([
+  const PORT = Number(process.env.PORT) || 3000;
+
+  const allowedOrigins = new Set<string>([
     "https://akcoder15.github.io",
     "http://localhost:5173",
     "http://localhost:3000",
   ]);
-  
-  app.use((req, res, next) => {
-    const origin = req.headers.origin;
-    if (origin && allowedOrigins.has(origin)) {
-      res.setHeader("Access-Control-Allow-Origin", origin);
-      res.setHeader("Access-Control-Allow-Credentials", "true");
-      res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
-      res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-    }
-  
-    if (req.method === "OPTIONS") {
-      return res.sendStatus(204);
-    }
-  
-    next();
-  });
-  
-  const PORT = Number(process.env.PORT) || 3000;
 
-  const configuredOrigins = (process.env.ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((origin) => origin.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
+  for (const origin of (process.env.ALLOWED_ORIGINS || "").split(",")) {
+    const normalized = origin.trim().replace(/\/+$/, "");
+    if (normalized) allowedOrigins.add(normalized);
+  }
 
   if (process.env.APP_URL) {
-    configuredOrigins.push(process.env.APP_URL.trim().replace(/\/+$/, ""));
+    const normalizedAppUrl = process.env.APP_URL.trim().replace(/\/+$/, "");
+    if (normalizedAppUrl) allowedOrigins.add(normalizedAppUrl);
   }
 
   app.use((req, res, next) => {
@@ -205,8 +190,9 @@ async function startServer() {
       const isLocalDevOrigin =
         process.env.NODE_ENV !== "production" &&
         /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(requestOrigin);
+      const isAiStudioOrigin = /^https:\/\/[a-z0-9-]+\.([a-z0-9-]+\.)?run\.app$/i.test(requestOrigin);
 
-      if (configuredOrigins.includes(requestOrigin) || isLocalDevOrigin) {
+      if (allowedOrigins.has(requestOrigin) || isLocalDevOrigin || isAiStudioOrigin) {
         res.setHeader("Access-Control-Allow-Origin", requestOrigin);
         res.setHeader("Vary", "Origin");
         res.setHeader("Access-Control-Allow-Credentials", "true");

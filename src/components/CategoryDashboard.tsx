@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useAccessibility } from "../context/AccessibilityContext";
 import { renderBionicReading } from "../utils/bionic";
 import { Category, Thread } from "../types";
+import { apiUrl } from "../utils/apiUrl";
 import { BookOpen, Calendar, ChevronRight, MessageSquare, Plus, AlertCircle, Eye, ShieldAlert, Pin } from "lucide-react";
 
 interface CategoryDashboardProps {
@@ -33,7 +34,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
   useEffect(() => {
     async function loadCategories() {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/categories`);
+        const response = await fetch(apiUrl("/api/categories"));
         if (response.ok) {
           const data = await response.json();
           setCategories(data);
@@ -60,7 +61,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/threads?category=${activeCategory?.category_id}&page=${currentPage}`, { headers });
+        const response = await fetch(apiUrl(`/api/threads?category=${activeCategory?.category_id}&page=${currentPage}`), { headers });
         if (response.ok) {
           const data = await response.json();
           setThreads(data.threads || []);
@@ -99,7 +100,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/threads/new`, {
+      const response = await fetch(apiUrl("/api/threads/new"), {
         method: "POST",
         headers,
         body: JSON.stringify({
@@ -123,7 +124,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
       
       // Reload threads
       setCurrentPage(1);
-      const threadsResp = await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/threads?category=${activeCategory?.category_id}&page=1`, { headers });
+      const threadsResp = await fetch(apiUrl(`/api/threads?category=${activeCategory?.category_id}&page=1`), { headers });
       if (threadsResp.ok) {
         const d = await threadsResp.json();
         setThreads(d.threads || []);
