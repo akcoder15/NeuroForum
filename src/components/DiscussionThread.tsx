@@ -5,6 +5,8 @@ import { GifPlayer } from "./GifPlayer";
 import { Thread, Post } from "../types";
 import { apiUrl } from "../utils/apiUrl";
 import { VoiceDictationButton } from "./VoiceDictationButton";
+import { SpeakTextButton } from "./SpeakTextButton";
+import { kokoroTtsPlayer } from "../utils/ttsPlayer";
 import { ChevronLeft, MessageSquare, Reply, CornerDownRight, Award, AlertCircle, Trash2 } from "lucide-react";
 
 interface DiscussionThreadProps {
@@ -113,6 +115,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
     return () => {
       isMounted = false;
       clearInterval(intervalId);
+      kokoroTtsPlayer.stop();
     };
   }, [threadId]);
 
@@ -258,15 +261,24 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
         </h1>
         
         {/* Creator metadata */}
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs opacity-80 border-t soft-border pt-3 mt-3">
-          <div className="w-6 h-6 rounded-full bg-[#4A5B44]/20 text-[#4A5B44] flex items-center justify-center font-bold text-[10px] shrink-0">
-            {thread.creator_username?.substring(0, 2).toUpperCase()}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs border-t soft-border pt-3 mt-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 opacity-80">
+            <div className="w-6 h-6 rounded-full bg-[#4A5B44]/20 text-[#4A5B44] flex items-center justify-center font-bold text-[10px] shrink-0">
+              {thread.creator_username?.substring(0, 2).toUpperCase()}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-1.5">
+              <span className="font-semibold">{thread.creator_username}</span>
+              <span className="opacity-70">•</span>
+              <span className="opacity-70">Started {new Date(thread.created_at).toLocaleString()}</span>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-x-1.5">
-            <span className="font-semibold">{thread.creator_username}</span>
-            <span className="opacity-70">•</span>
-            <span className="opacity-70">Started {new Date(thread.created_at).toLocaleString()}</span>
-          </div>
+          <SpeakTextButton
+            id={`thread-title-${thread.thread_id}`}
+            text={thread.title}
+            authorName={thread.creator_username}
+            label="Listen to title"
+            compact
+          />
         </div>
       </div>
 
@@ -311,36 +323,42 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                     </div>
                   )}
 
-                  {/* Reply and Delete Actions */}
-                  {user && (
-                    <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
-                      {post.author_id === user.user_id && (
-                        confirmDeleteId === post.post_id ? (
-                          <div className="flex flex-wrap items-center gap-1.5 animate-fade-in">
-                            <span className="text-[10px] text-red-600 font-semibold mr-1">Are you sure?</span>
-                            <button
-                              onClick={() => handleDeletePost(post.post_id)}
-                              className="min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 bg-red-600 text-white rounded text-xs font-semibold hover:bg-red-700 transition cursor-pointer"
-                            >
-                              Yes, Delete
-                            </button>
-                            <button
-                              onClick={() => setConfirmDeleteId(null)}
-                              className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold cursor-pointer"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        ) : (
+                  {/* Listen, Reply and Delete Actions */}
+                  <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+                    <SpeakTextButton
+                      id={`post-${post.post_id}`}
+                      text={post.raw_content}
+                      authorName={post.author_username}
+                      label="Listen"
+                    />
+                    {user && post.author_id === user.user_id && (
+                      confirmDeleteId === post.post_id ? (
+                        <div className="flex flex-wrap items-center gap-1.5 animate-fade-in">
+                          <span className="text-[10px] text-red-600 font-semibold mr-1">Are you sure?</span>
                           <button
-                            onClick={() => setConfirmDeleteId(post.post_id)}
-                            className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold flex items-center gap-1 text-red-600 hover:bg-red-50 cursor-pointer"
+                            onClick={() => handleDeletePost(post.post_id)}
+                            className="min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 bg-red-600 text-white rounded text-xs font-semibold hover:bg-red-700 transition cursor-pointer"
                           >
-                            <Trash2 className="w-3.5 h-3.5 text-red-600" />
-                            <span>Delete</span>
+                            Yes, Delete
                           </button>
-                        )
-                      )}
+                          <button
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => setConfirmDeleteId(post.post_id)}
+                          className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold flex items-center gap-1 text-red-600 hover:bg-red-50 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5 text-red-600" />
+                          <span>Delete</span>
+                        </button>
+                      )
+                    )}
+                    {user && (
                       <button
                         onClick={() => {
                           if (isReplying) {
@@ -355,8 +373,8 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                         <Reply className="w-3.5 h-3.5" />
                         <span>Reply</span>
                       </button>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
 
                 {/* Inline nested reply box if active */}
@@ -425,9 +443,16 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                         {renderPostContent(reply.raw_content)}
 
                         {/* Actions for nested replies */}
-                        {user && reply.author_id === user.user_id && (
-                          <div className="mt-3 flex items-center justify-end">
-                            {confirmDeleteId === reply.post_id ? (
+                        <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                          <SpeakTextButton
+                            id={`reply-${reply.post_id}`}
+                            text={reply.raw_content}
+                            authorName={reply.author_username}
+                            label="Listen"
+                            compact
+                          />
+                          {user && reply.author_id === user.user_id && (
+                            confirmDeleteId === reply.post_id ? (
                               <div className="flex items-center space-x-1.5 animate-fade-in">
                                 <span className="text-[10px] text-red-600 font-semibold mr-1">Are you sure?</span>
                                 <button
@@ -451,9 +476,9 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                                 <Trash2 className="w-3 h-3 text-red-600" />
                                 <span>Delete</span>
                               </button>
-                            )}
-                          </div>
-                        )}
+                            )
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>

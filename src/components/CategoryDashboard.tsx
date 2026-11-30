@@ -4,6 +4,8 @@ import { renderBionicReading } from "../utils/bionic";
 import { Category, Thread } from "../types";
 import { apiUrl } from "../utils/apiUrl";
 import { VoiceDictationButton } from "./VoiceDictationButton";
+import { SpeakTextButton } from "./SpeakTextButton";
+import { kokoroTtsPlayer } from "../utils/ttsPlayer";
 import { BookOpen, Calendar, ChevronRight, MessageSquare, Plus, AlertCircle, Eye, ShieldAlert, Pin } from "lucide-react";
 
 interface CategoryDashboardProps {
@@ -99,6 +101,9 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
       }
     }
     loadCategories();
+    return () => {
+      kokoroTtsPlayer.stop();
+    };
   }, []);
 
   // Fetch threads when active category or page changes
@@ -456,11 +461,22 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
                     </div>
                   )}
 
-                  {/* Click to open text hint */}
-                  <div className="flex items-center gap-1.5 text-xs text-[#4A5B44] font-bold pt-1 underline decoration-2 underline-offset-4">
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>View discussion timeline</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                  {/* Click to open text hint & Listen button */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="flex items-center gap-1.5 text-xs text-[#4A5B44] font-bold underline decoration-2 underline-offset-4">
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>View discussion timeline</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </div>
+                    {!needsShield && (
+                      <SpeakTextButton
+                        id={`forum-thread-${thread.thread_id}`}
+                        text={thread.title}
+                        authorName={thread.creator_username}
+                        label="Listen"
+                        compact
+                      />
+                    )}
                   </div>
                 </div>
               </div>

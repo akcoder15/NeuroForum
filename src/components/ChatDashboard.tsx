@@ -5,6 +5,8 @@ import { GifPlayer } from "./GifPlayer";
 import { Category } from "../types";
 import { apiUrl } from "../utils/apiUrl";
 import { VoiceDictationButton } from "./VoiceDictationButton";
+import { SpeakTextButton } from "./SpeakTextButton";
+import { kokoroTtsPlayer } from "../utils/ttsPlayer";
 import { Send, Hash, Award, HelpCircle, Tag, MessageCircle, Trash2 } from "lucide-react";
 
 interface ChatMessage {
@@ -143,6 +145,7 @@ export const ChatDashboard: React.FC = () => {
     return () => {
       isMounted = false;
       clearInterval(intervalId);
+      kokoroTtsPlayer.stop();
     };
   }, [activeCategory]);
 
@@ -356,6 +359,16 @@ export const ChatDashboard: React.FC = () => {
                           Bio preference: {msg.author_bio}
                         </div>
                       )}
+
+                      <div className="mt-2.5 pt-2 border-t soft-border/60 flex items-center justify-end">
+                        <SpeakTextButton
+                          id={`chat-${msg.message_id}`}
+                          text={msg.raw_content}
+                          authorName={msg.author_username}
+                          label="Listen"
+                          compact
+                        />
+                      </div>
                     </div>
                   </div>
                 );
