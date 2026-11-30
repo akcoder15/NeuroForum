@@ -76,7 +76,11 @@
         "theme_mode": { "type": "string" },
         "font_style": { "type": "string" },
         "disable_animations": { "type": "boolean" },
-        "enable_pagination": { "type": "boolean" }
+        "enable_pagination": { "type": "boolean" },
+        "revealed_thread_ids": {
+          "type": "array",
+          "description": "Thread IDs whose content warnings the user has revealed"
+        }
       },
       "required": ["user_id", "theme_mode", "font_style", "disable_animations", "enable_pagination"]
     },

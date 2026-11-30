@@ -4,6 +4,7 @@ import { renderBionicReading } from "../utils/bionic";
 import { GifPlayer } from "./GifPlayer";
 import { Thread, Post } from "../types";
 import { apiUrl } from "../utils/apiUrl";
+import { VoiceDictationButton } from "./VoiceDictationButton";
 import { ChevronLeft, MessageSquare, Reply, CornerDownRight, Award, AlertCircle, Trash2 } from "lucide-react";
 
 interface DiscussionThreadProps {
@@ -361,9 +362,19 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                 {/* Inline nested reply box if active */}
                 {isReplying && (
                   <div className="ml-3 sm:ml-8 p-4 rounded-lg bg-[#4A5B44]/5 border border-[#4A5B44]/10 space-y-3">
-                    <label htmlFor={`reply-text-${post.post_id}`} className="text-xs font-semibold block text-left">
-                      Write nested reply to {post.author_username}
-                    </label>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <label htmlFor={`reply-text-${post.post_id}`} className="text-xs font-semibold block text-left">
+                        Write nested reply to {post.author_username}
+                      </label>
+                      <VoiceDictationButton
+                        compact
+                        label="Dictate Reply"
+                        disabled={isSubmitting}
+                        onTranscript={(text) =>
+                          setReplyContent((prev) => (prev.trim() ? `${prev.trimEnd()} ${text}` : text))
+                        }
+                      />
+                    </div>
                     <textarea
                       id={`reply-text-${post.post_id}`}
                       required
@@ -515,14 +526,25 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
               </div>
             )}
 
-            <button
-              id="submit-comment-btn"
-              type="submit"
-              disabled={isSubmitting || !newComment.trim()}
-              className="accent-btn w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded text-xs font-semibold cursor-pointer"
-            >
-              {isSubmitting ? "Posting..." : "Publish Comment"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                id="submit-comment-btn"
+                type="submit"
+                disabled={isSubmitting || !newComment.trim()}
+                className="accent-btn w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded text-xs font-semibold cursor-pointer"
+              >
+                {isSubmitting ? "Posting..." : "Publish Comment"}
+              </button>
+              <VoiceDictationButton
+                label="Dictate Comment"
+                fullWidthOnMobile
+                disabled={isSubmitting}
+                onTranscript={(text) =>
+                  setNewComment((prev) => (prev.trim() ? `${prev.trimEnd()} ${text}` : text))
+                }
+                onError={(msg) => setError(msg || null)}
+              />
+            </div>
           </form>
         </div>
       ) : (

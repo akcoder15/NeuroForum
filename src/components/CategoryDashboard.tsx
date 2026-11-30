@@ -3,6 +3,7 @@ import { useAccessibility } from "../context/AccessibilityContext";
 import { renderBionicReading } from "../utils/bionic";
 import { Category, Thread } from "../types";
 import { apiUrl } from "../utils/apiUrl";
+import { VoiceDictationButton } from "./VoiceDictationButton";
 import { BookOpen, Calendar, ChevronRight, MessageSquare, Plus, AlertCircle, Eye, ShieldAlert, Pin } from "lucide-react";
 
 interface CategoryDashboardProps {
@@ -10,8 +11,30 @@ interface CategoryDashboardProps {
   setSelectedThreadId: (id: string) => void;
 }
 
+const getRevealedStorageKey = (userId?: string | null) =>
+  `neuroforum_revealed_threads_${userId || "guest"}`;
+
+const readStoredRevealedIds = (userId?: string | null): string[] => {
+  try {
+    const raw = localStorage.getItem(getRevealedStorageKey(userId));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeStoredRevealedIds = (userId: string | null | undefined, ids: string[]) => {
+  try {
+    localStorage.setItem(getRevealedStorageKey(userId), JSON.stringify(Array.from(new Set(ids)).slice(-500)));
+  } catch {
+    // Ignore storage quota/privacy mode errors
+  }
+};
+
 export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, setSelectedThreadId }) => {
-  const { user, settings } = useAccessibility();
+  const { user, settings, updateSettings } = useAccessibility();
   const [categories, setCategories] = useState<Category[]>([]);
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
   const [threads, setThreads] = useState<Thread[]>([]);
@@ -27,8 +50,37 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Keep track of revealed thread content warning shield
-  const [revealedThreads, setRevealedThreads] = useState<Record<string, boolean>>({});
+  // Keep track of revealed thread content warning shields (restored from localStorage + user settings)
+  const [revealedThreads, setRevealedThreads] = useState<Record<string, boolean>>(() => {
+    const initialMap: Record<string, boolean> = {};
+    for (const id of readStoredRevealedIds(user?.user_id)) {
+      initialMap[id] = true;
+    }
+    for (const id of settings.revealed_thread_ids || []) {
+      initialMap[id] = true;
+    }
+    return initialMap;
+  });
+
+  // Sync revealed thread IDs whenever user or persisted server settings change
+  useEffect(() => {
+    const storedForUser = readStoredRevealedIds(user?.user_id);
+    const guestStored = user?.user_id ? readStoredRevealedIds(null) : [];
+    const serverIds = settings.revealed_thread_ids || [];
+    const mergedIds = Array.from(new Set([...storedForUser, ...guestStored, ...serverIds])).slice(-500);
+
+    setRevealedThreads(() => {
+      const next: Record<string, boolean> = {};
+      for (const id of mergedIds) {
+        next[id] = true;
+      }
+      return next;
+    });
+
+    if (mergedIds.length > 0) {
+      writeStoredRevealedIds(user?.user_id, mergedIds);
+    }
+  }, [user?.user_id, settings.revealed_thread_ids]);
 
   // Load Categories on mount
   useEffect(() => {
@@ -147,7 +199,21 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
 
   const handleRevealThread = (threadId: string, e: React.MouseEvent) => {
     e.stopPropagation(); // prevent navigating on clicking reveal
-    setRevealedThreads(prev => ({ ...prev, [threadId]: true }));
+    const nextRevealedMap = { ...revealedThreads, [threadId]: true };
+    setRevealedThreads(nextRevealedMap);
+
+    const updatedIds = Array.from(
+      new Set([
+        ...readStoredRevealedIds(user?.user_id),
+        ...(settings.revealed_thread_ids || []),
+        ...Object.keys(nextRevealedMap).filter(id => nextRevealedMap[id])
+      ])
+    ).slice(-500);
+
+    writeStoredRevealedIds(user?.user_id, updatedIds);
+    if (user) {
+      void updateSettings({ revealed_thread_ids: updatedIds });
+    }
   };
 
   return (
@@ -215,9 +281,22 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
           <form onSubmit={handleComposeSubmit} className="space-y-4">
             {/* Title */}
             <div className="flex flex-col">
-              <label htmlFor="thread-title" className="text-xs font-semibold mb-1">
-                Thread Title <span className="opacity-75">(Max 150 characters)</span>
-              </label>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <label htmlFor="thread-title" className="text-xs font-semibold">
+                  Thread Title <span className="opacity-75">(Max 150 characters)</span>
+                </label>
+                <VoiceDictationButton
+                  compact
+                  label="Dictate Title"
+                  disabled={isSubmitting}
+                  onTranscript={(text) =>
+                    setNewThreadTitle((prev) =>
+                      (prev.trim() ? `${prev.trimEnd()} ${text}` : text).slice(0, 150)
+                    )
+                  }
+                  onError={(msg) => setError(msg || null)}
+                />
+              </div>
               <input
                 id="thread-title"
                 type="text"
@@ -247,9 +326,20 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
 
             {/* Body raw content */}
             <div className="flex flex-col">
-              <label htmlFor="thread-body" className="text-xs font-semibold mb-1">
-                Post Content
-              </label>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <label htmlFor="thread-body" className="text-xs font-semibold">
+                  Post Content
+                </label>
+                <VoiceDictationButton
+                  compact
+                  label="Dictate Post"
+                  disabled={isSubmitting}
+                  onTranscript={(text) =>
+                    setNewThreadContent((prev) => (prev.trim() ? `${prev.trimEnd()} ${text}` : text))
+                  }
+                  onError={(msg) => setError(msg || null)}
+                />
+              </div>
               <textarea
                 id="thread-body"
                 required

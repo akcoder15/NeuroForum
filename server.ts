@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import path from "path";
 import fs from "fs";
@@ -209,7 +210,8 @@ async function startServer() {
     next();
   });
 
-  app.use(express.json());
+  app.use("/api/transcribe", express.json({ limit: "20mb" }));
+  app.use(express.json({ limit: "1mb" }));
   app.use(cookieParser());
 
   app.get("/api/health", (_req, res) => {
@@ -307,7 +309,8 @@ async function startServer() {
         theme_mode: "pastel_cream",
         font_style: "system_sans",
         disable_animations: false,
-        enable_pagination: true
+        enable_pagination: true,
+        revealed_thread_ids: []
       };
       await setDoc(settingsDocRef, defaultSettings);
 
@@ -364,13 +367,19 @@ async function startServer() {
 
       // Fetch Accessibility settings
       const settingsDoc = await getDoc(doc(db, "user_accessibility_settings", userData.user_id));
-      const settingsData = settingsDoc.exists() ? settingsDoc.data() : {
-        user_id: userData.user_id,
-        theme_mode: "pastel_cream",
-        font_style: "system_sans",
-        disable_animations: false,
-        enable_pagination: true
-      };
+      const settingsData = settingsDoc.exists()
+        ? {
+            revealed_thread_ids: [],
+            ...settingsDoc.data()
+          }
+        : {
+            user_id: userData.user_id,
+            theme_mode: "pastel_cream",
+            font_style: "system_sans",
+            disable_animations: false,
+            enable_pagination: true,
+            revealed_thread_ids: []
+          };
 
       const token = await createSession(userData.user_id);
       res.cookie("session_token", token, {
@@ -439,13 +448,19 @@ async function startServer() {
 
       const userData = userDoc.data();
       const settingsDoc = await getDoc(doc(db, "user_accessibility_settings", userId));
-      const settingsData = settingsDoc.exists() ? settingsDoc.data() : {
-        user_id: userId,
-        theme_mode: "pastel_cream",
-        font_style: "system_sans",
-        disable_animations: false,
-        enable_pagination: true
-      };
+      const settingsData = settingsDoc.exists()
+        ? {
+            revealed_thread_ids: [],
+            ...settingsDoc.data()
+          }
+        : {
+            user_id: userId,
+            theme_mode: "pastel_cream",
+            font_style: "system_sans",
+            disable_animations: false,
+            enable_pagination: true,
+            revealed_thread_ids: []
+          };
 
       res.json({
         user: {
@@ -738,7 +753,14 @@ async function startServer() {
   // PATCH User Settings
   app.patch("/api/user/settings", authenticateUser, async (req, res) => {
     const userId = req.headers["x-user-id"] as string;
-    const { theme_mode, font_style, disable_animations, enable_pagination, communication_bio } = req.body;
+    const {
+      theme_mode,
+      font_style,
+      disable_animations,
+      enable_pagination,
+      communication_bio,
+      revealed_thread_ids
+    } = req.body;
 
     try {
       const settingsRef = doc(db, "user_accessibility_settings", userId);
@@ -749,8 +771,23 @@ async function startServer() {
       if (disable_animations !== undefined) updateData.disable_animations = disable_animations;
       if (enable_pagination !== undefined) updateData.enable_pagination = enable_pagination;
 
+      if (revealed_thread_ids !== undefined) {
+        if (!Array.isArray(revealed_thread_ids)) {
+          res.status(400).json({ error: "revealed_thread_ids must be an array of thread IDs." });
+          return;
+        }
+        const existingSnap = await getDoc(settingsRef);
+        const existingIds: string[] = Array.isArray(existingSnap.data()?.revealed_thread_ids)
+          ? existingSnap.data()!.revealed_thread_ids
+          : [];
+        const sanitizedIncoming = revealed_thread_ids
+          .filter((id): id is string => typeof id === "string" && id.trim().length > 0 && id.length <= 128)
+          .map(id => id.trim());
+        updateData.revealed_thread_ids = Array.from(new Set([...existingIds, ...sanitizedIncoming])).slice(-500);
+      }
+
       if (Object.keys(updateData).length > 0) {
-        await updateDoc(settingsRef, updateData);
+        await setDoc(settingsRef, { user_id: userId, ...updateData }, { merge: true });
       }
 
       if (communication_bio !== undefined) {
@@ -762,7 +799,10 @@ async function startServer() {
       const latestUser = await getDoc(doc(db, "users", userId));
 
       res.json({
-        settings: latestSettings.data(),
+        settings: {
+          revealed_thread_ids: [],
+          ...latestSettings.data()
+        },
         user: {
           user_id: userId,
           username: latestUser.data()?.username,
@@ -898,6 +938,96 @@ async function startServer() {
     } catch (err: any) {
       console.error("Error deleting chat message:", err);
       res.status(500).json({ error: "Failed to delete chat message: " + err.message });
+    }
+  });
+
+  // Speech-to-Text Transcription via Groq (whisper-large-v3-turbo)
+  const ALLOWED_AUDIO_EXTENSIONS: Record<string, string> = {
+    "audio/webm": "webm",
+    "audio/mp4": "mp4",
+    "audio/m4a": "m4a",
+    "audio/x-m4a": "m4a",
+    "audio/mpeg": "mp3",
+    "audio/mp3": "mp3",
+    "audio/ogg": "ogg",
+    "audio/wav": "wav",
+    "audio/x-wav": "wav",
+    "audio/flac": "flac",
+    "audio/aac": "aac"
+  };
+
+  app.post("/api/transcribe", authenticateUser, async (req, res) => {
+    const groqApiKey = process.env.GROQ_API_KEY?.trim();
+    if (!groqApiKey) {
+      res.status(503).json({
+        error: "Speech-to-text is not configured yet. Please add GROQ_API_KEY in server secrets."
+      });
+      return;
+    }
+
+    const { audioBase64, mimeType } = req.body ?? {};
+    if (typeof audioBase64 !== "string" || !audioBase64.trim()) {
+      res.status(400).json({ error: "Audio recording data is required." });
+      return;
+    }
+
+    const rawMime = typeof mimeType === "string" ? mimeType.split(";")[0].trim().toLowerCase() : "audio/webm";
+    const fileExtension = ALLOWED_AUDIO_EXTENSIONS[rawMime];
+    if (!fileExtension) {
+      res.status(400).json({ error: "Unsupported audio format." });
+      return;
+    }
+
+    let audioBuffer: Buffer;
+    try {
+      audioBuffer = Buffer.from(audioBase64, "base64");
+    } catch {
+      res.status(400).json({ error: "Invalid base64 audio payload." });
+      return;
+    }
+
+    if (audioBuffer.length === 0) {
+      res.status(400).json({ error: "Recorded audio is empty." });
+      return;
+    }
+
+    if (audioBuffer.length > 15 * 1024 * 1024) {
+      res.status(413).json({ error: "Recording exceeds the 15MB maximum size limit." });
+      return;
+    }
+
+    try {
+      const formData = new FormData();
+      const audioFile = new File([audioBuffer], `recording.${fileExtension}`, { type: rawMime });
+      formData.append("file", audioFile);
+      formData.append("model", "whisper-large-v3-turbo");
+      formData.append("response_format", "json");
+
+      const groqResponse = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${groqApiKey}`
+        },
+        body: formData,
+        signal: AbortSignal.timeout(30000)
+      });
+
+      const responseData: any = await groqResponse.json().catch(() => ({}));
+      if (!groqResponse.ok) {
+        const upstreamError = responseData?.error?.message || `Groq transcription failed (${groqResponse.status}).`;
+        console.error("Groq transcription upstream error:", groqResponse.status);
+        res.status(groqResponse.status >= 400 && groqResponse.status < 500 ? 400 : 502).json({
+          error: upstreamError
+        });
+        return;
+      }
+
+      res.json({
+        text: typeof responseData.text === "string" ? responseData.text.trim() : ""
+      });
+    } catch (err: any) {
+      console.error("Transcription request failed:", err?.message || err);
+      res.status(502).json({ error: "Failed to transcribe speech. Please try again." });
     }
   });
 

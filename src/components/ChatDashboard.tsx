@@ -4,6 +4,7 @@ import { renderBionicReading } from "../utils/bionic";
 import { GifPlayer } from "./GifPlayer";
 import { Category } from "../types";
 import { apiUrl } from "../utils/apiUrl";
+import { VoiceDictationButton } from "./VoiceDictationButton";
 import { Send, Hash, Award, HelpCircle, Tag, MessageCircle, Trash2 } from "lucide-react";
 
 interface ChatMessage {
@@ -391,7 +392,7 @@ export const ChatDashboard: React.FC = () => {
                 {/* 2. Chat message input */}
                 <div className="flex flex-col">
                   <label htmlFor="chat-message-text" className="sr-only">Write message</label>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center">
                     <input
                       id="chat-message-text"
                       type="text"
@@ -399,17 +400,28 @@ export const ChatDashboard: React.FC = () => {
                       value={newMessageText}
                       onChange={(e) => setNewMessageText(e.target.value)}
                       placeholder={`Send message to #${activeCategory?.title}...`}
-                      className="min-w-0 flex-1 px-3 py-2.5 sm:py-2 text-sm rounded outline-none"
+                      className="min-w-0 flex-1 w-full sm:w-auto px-3 py-2.5 sm:py-2 text-sm rounded outline-none"
                     />
-                    <button
-                      id="send-chat-message-btn"
-                      type="submit"
-                      disabled={isSending || !newMessageText.trim()}
-                      className="accent-btn shrink-0 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md font-semibold text-xs flex items-center gap-1 cursor-pointer"
-                    >
-                      <Send className="w-3 h-3" />
-                      <span>{isSending ? "Sending..." : "Send"}</span>
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+                      <VoiceDictationButton
+                        compact
+                        label="Voice"
+                        disabled={isSending}
+                        onTranscript={(text) =>
+                          setNewMessageText((prev) => (prev.trim() ? `${prev.trimEnd()} ${text}` : text))
+                        }
+                        onError={(msg) => setError(msg || null)}
+                      />
+                      <button
+                        id="send-chat-message-btn"
+                        type="submit"
+                        disabled={isSending || !newMessageText.trim()}
+                        className="accent-btn shrink-0 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md font-semibold text-xs flex items-center gap-1 cursor-pointer"
+                      >
+                        <Send className="w-3 h-3" />
+                        <span>{isSending ? "Sending..." : "Send"}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 

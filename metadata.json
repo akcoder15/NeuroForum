@@ -1,6 +1,6 @@
 {
   "name": "NeuroForum",
   "description": "A calm, full-stack, highly customizable accessible forum for neurodivergent individuals, equipped with custom palettes, fonts, and total motion and sensory filters.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

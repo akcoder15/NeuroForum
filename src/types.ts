@@ -14,6 +14,7 @@ export interface UserAccessibilitySettings {
   font_style: 'system_sans' | 'open_dyslexic' | 'bionic_reading';
   disable_animations: boolean;
   enable_pagination: boolean;
+  revealed_thread_ids?: string[];
 }
 
 export interface Category {

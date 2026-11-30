@@ -17,7 +17,8 @@ const defaultSettings: UserAccessibilitySettings = {
   theme_mode: "pastel_cream",
   font_style: "system_sans",
   disable_animations: false,
-  enable_pagination: true
+  enable_pagination: true,
+  revealed_thread_ids: []
 };
 
 const AccessibilityContext = createContext<AccessibilityContextProps | undefined>(undefined);
@@ -147,6 +148,18 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const updateSettings = async (settingsPatch: Partial<UserAccessibilitySettings> & { communication_bio?: string }) => {
     if (!user) return;
+    // Optimistically apply update immediately so rapid updates (e.g. revealing multiple content warnings) don't clobber local state
+    setSettings(prev => {
+      const mergedRevealed = settingsPatch.revealed_thread_ids
+        ? Array.from(new Set([...(prev.revealed_thread_ids || []), ...settingsPatch.revealed_thread_ids])).slice(-500)
+        : prev.revealed_thread_ids;
+      return {
+        ...prev,
+        ...settingsPatch,
+        ...(mergedRevealed !== undefined ? { revealed_thread_ids: mergedRevealed } : {})
+      };
+    });
+
     try {
       const token = localStorage.getItem("session_token");
       const headers: HeadersInit = { "Content-Type": "application/json" };
@@ -162,12 +175,19 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       if (!response.ok) {
         throw new Error(data.error || "Failed to update settings");
       }
-      setSettings(data.settings);
+      setSettings(prev => {
+        const serverRevealed = Array.isArray(data.settings?.revealed_thread_ids) ? data.settings.revealed_thread_ids : [];
+        const localRevealed = Array.isArray(prev.revealed_thread_ids) ? prev.revealed_thread_ids : [];
+        const mergedRevealed = Array.from(new Set([...serverRevealed, ...localRevealed])).slice(-500);
+        return {
+          ...data.settings,
+          revealed_thread_ids: mergedRevealed
+        };
+      });
       setUser(data.user);
     } catch (err) {
       console.error("Error updating settings:", err);
-      // Fallback local update if server fails, keeping app robust
-      setSettings(prev => ({ ...prev, ...settingsPatch }));
+      // Local optimistic update already applied above
       if (settingsPatch.communication_bio !== undefined) {
         setUser(prev => prev ? { ...prev, communication_bio: settingsPatch.communication_bio } : null);
       }
