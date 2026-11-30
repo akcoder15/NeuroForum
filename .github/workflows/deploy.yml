@@ -25,7 +25,9 @@ jobs:
         with:
           node-version: 24
       - name: Install dependencies
-        run: npm install --omit=optional
+        run: npm install
+        env:
+          npm_config_onnxruntime_node_install_cuda: skip
       - name: Build
         run: npm run build
         env:
