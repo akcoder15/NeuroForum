@@ -44,13 +44,13 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 transition-colors duration-150">
+    <div className="max-w-4xl mx-auto px-4 py-5 sm:py-8 transition-colors duration-150">
       {/* Portal Header */}
-      <div className="mb-8 border-b soft-border pb-6 text-left">
+      <div className="mb-6 sm:mb-8 border-b soft-border pb-5 sm:pb-6 text-left">
         <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
           Step 1 of 1: Personalize Your Space
         </span>
-        <h1 className="font-sans font-bold text-3xl tracking-tight mt-1">
+        <h1 className="font-sans font-bold text-2xl sm:text-3xl tracking-tight mt-1">
           Welcome to Your Onboarding Portal, {user?.username || "Friend"}!
         </h1>
         <p className="opacity-90 text-sm mt-2">
@@ -59,10 +59,10 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
         {/* Settings Control Panel (Left column) */}
         <div className="md:col-span-5 space-y-6">
-          <div className="forum-card p-6 rounded-lg space-y-6 text-left">
+          <div className="forum-card p-5 sm:p-6 rounded-lg space-y-6 text-left">
             <h2 className="font-sans font-bold text-lg flex items-center gap-2 border-b soft-border pb-3">
               <Sliders className="w-5 h-5 text-emerald-700" />
               Settings Panel
@@ -171,7 +171,7 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
             {/* 3. Animation Controls */}
             <div className="space-y-2">
               <label className="text-sm font-semibold block">Motion & Animations</label>
-              <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-900/30 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/30 p-3 sm:p-2.5 rounded border border-slate-200 dark:border-slate-800">
                 <div className="text-xs">
                   <span className="block font-semibold">Total Motion Suppressor</span>
                   <span className="opacity-80">Forces immediate, instant layout updates</span>
@@ -185,7 +185,7 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
                     setDisableAnimations(checked);
                     handleApplyChanges(themeMode, fontStyle, checked, enablePagination);
                   }}
-                  className="w-4 h-4 rounded border-slate-300 text-emerald-700"
+                  className="w-5 h-5 sm:w-4 sm:h-4 shrink-0 rounded border-slate-300 text-emerald-700"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
             {/* 4. Pagination Settings */}
             <div className="space-y-2">
               <label className="text-sm font-semibold block">Navigation Strategy</label>
-              <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-900/30 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/30 p-3 sm:p-2.5 rounded border border-slate-200 dark:border-slate-800">
                 <div className="text-xs">
                   <span className="block font-semibold">Enable Page Splits</span>
                   <span className="opacity-80">Breaks threads into small pages of 5 items</span>
@@ -207,7 +207,7 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
                     setEnablePagination(checked);
                     handleApplyChanges(themeMode, fontStyle, disableAnimations, checked);
                   }}
-                  className="w-4 h-4 rounded border-slate-300 text-emerald-700"
+                  className="w-5 h-5 sm:w-4 sm:h-4 shrink-0 rounded border-slate-300 text-emerald-700"
                 />
               </div>
             </div>
@@ -216,16 +216,17 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
 
         {/* Real-time Interactive Preview Sandbox (Right column) */}
         <div className="md:col-span-7 space-y-4">
-          <div className="forum-card p-8 rounded-lg min-h-[400px] flex flex-col justify-between text-left transition-all relative">
-            <div className="absolute top-4 right-4 text-[10px] font-mono opacity-60 flex items-center gap-1 bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded">
-              <Eye className="w-3.5 h-3.5" />
-              Live Sensory Preview
-            </div>
-
-            <div className="space-y-6">
-              {/* Category Breadcrumbs example */}
-              <div className="text-xs font-mono opacity-70">
-                Home &gt; Forums &gt; Creative Ideas &gt; Share your "Small Win"
+          <div className="forum-card p-5 sm:p-8 rounded-lg md:min-h-[400px] flex flex-col justify-between text-left transition-all">
+            <div className="space-y-5 sm:space-y-6">
+              {/* Breadcrumbs + Live Sensory Preview pill */}
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div className="text-xs font-mono opacity-70 break-words">
+                  Home &gt; Forums &gt; Creative Ideas &gt; Share your "Small Win"
+                </div>
+                <div className="self-start sm:self-auto shrink-0 text-[10px] font-mono opacity-60 flex items-center gap-1 bg-black/5 dark:bg-white/5 px-2.5 py-1 rounded">
+                  <Eye className="w-3.5 h-3.5" />
+                  Live Sensory Preview
+                </div>
               </div>
 
               {/* Sample Thread Header */}
@@ -272,7 +273,7 @@ export const OnboardingPortal: React.FC<{ setPage: (page: string) => void }> = (
 
             {/* Pagination Controls Example */}
             {enablePagination && (
-              <div className="border-t soft-border pt-4 flex items-center justify-center space-x-2 mt-6">
+              <div className="border-t soft-border pt-4 flex flex-wrap items-center justify-center gap-2 mt-6">
                 <button className="secondary-btn text-xs px-2.5 py-1 rounded opacity-50 cursor-not-allowed">
                   Previous
                 </button>

@@ -45,23 +45,23 @@ export const LandingPage: React.FC<{ setPage: (page: string) => void }> = ({ set
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 transition-colors duration-150">
+    <div className="max-w-4xl mx-auto px-4 py-6 sm:py-12 transition-colors duration-150">
       {/* Intro section */}
-      <div className="text-center mb-12">
-        <h1 className="font-serif font-bold text-4xl md:text-5xl tracking-tight mb-4 text-[#4A5B44] leading-tight">
+      <div className="text-center mb-8 sm:mb-12">
+        <h1 className="font-serif font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight mb-3 sm:mb-4 text-[#4A5B44] leading-tight">
           Welcome to NeuroForum
         </h1>
-        <p className="text-lg max-w-2xl mx-auto opacity-95">
+        <p className="text-base sm:text-lg max-w-2xl mx-auto opacity-95">
           A calm, sensory-friendly community space designed specifically for neurodivergent individuals. 
           No notifications, no loud clutter, and complete layout personalization.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-start">
         {/* Core Description - Bulleted info list */}
-        <div className="forum-card p-8 rounded-xl shadow-sm space-y-6">
-          <h2 className="font-serif font-bold text-2xl flex items-center gap-2 text-[#4A5B44]">
-            <Info className="w-5 h-5 text-[#4A5B44]" />
+        <div className="forum-card p-5 sm:p-8 rounded-xl shadow-sm space-y-5 sm:space-y-6">
+          <h2 className="font-serif font-bold text-xl sm:text-2xl flex items-center gap-2 text-[#4A5B44]">
+            <Info className="w-5 h-5 text-[#4A5B44] shrink-0" />
             Designed For Your Comfort
           </h2>
           
@@ -105,8 +105,8 @@ export const LandingPage: React.FC<{ setPage: (page: string) => void }> = ({ set
         </div>
 
         {/* Authentication Form Block */}
-        <div className="forum-card p-8 rounded-xl shadow-sm">
-          <h2 className="font-serif font-bold text-2xl mb-6 text-[#4A5B44]">
+        <div className="forum-card p-5 sm:p-8 rounded-xl shadow-sm">
+          <h2 className="font-serif font-bold text-xl sm:text-2xl mb-5 sm:mb-6 text-[#4A5B44]">
             {isRegister ? "Create Account" : "Access Community"}
           </h2>
 
@@ -159,12 +159,12 @@ export const LandingPage: React.FC<{ setPage: (page: string) => void }> = ({ set
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter secure password"
                   required
-                  className="w-full px-3 py-2 pr-10 rounded-md font-sans text-sm outline-none"
+                  className="w-full px-3 py-2.5 sm:py-2 pr-11 rounded-md font-sans text-sm outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-2 text-slate-500 hover:text-slate-700"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-500 hover:text-slate-700"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -201,20 +201,20 @@ export const LandingPage: React.FC<{ setPage: (page: string) => void }> = ({ set
               id="submit-auth-btn"
               type="submit"
               disabled={isLoading}
-              className="accent-btn w-full py-2.5 rounded-md font-semibold text-sm transition duration-150 flex items-center justify-center cursor-pointer"
+              className="accent-btn w-full min-h-[44px] py-2.5 rounded-md font-semibold text-sm transition duration-150 flex items-center justify-center cursor-pointer"
             >
               {isLoading ? (isRegister ? "Registering..." : "Signing In...") : (isRegister ? "Create Account & Customize" : "Sign In")}
             </button>
           </form>
 
           {/* Form Toggle Link */}
-          <div className="mt-6 text-center text-sm">
+          <div className="mt-5 sm:mt-6 text-center text-sm">
             <button
               onClick={() => {
                 setIsRegister(!isRegister);
                 setError(null);
               }}
-              className="underline font-medium hover:opacity-80"
+              className="underline font-medium hover:opacity-80 py-2 px-2 cursor-pointer"
             >
               {isRegister ? "Already have an account? Sign In" : "Need an account? Create one"}
             </button>

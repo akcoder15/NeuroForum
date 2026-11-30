@@ -75,14 +75,14 @@ function ForumApp() {
       />
 
       {/* Humble literal footer centered cleanly */}
-      <footer className="py-8 border-t soft-border text-center text-xs opacity-70">
-        <div className="max-w-7xl mx-auto px-6 space-y-2">
+      <footer className="py-6 sm:py-8 border-t soft-border text-center text-xs opacity-70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-2">
           <p className="mb-1">© 2026 NeuroForum. A calm space for everyone.</p>
-          <div className="flex items-center justify-center space-x-4">
-            <a href="#" className="hover:underline">About</a>
-            <a href="#" className="hover:underline">Privacy</a>
-            <a href="#" className="hover:underline">Community Guidelines</a>
-            <a href="#" className="hover:underline">Support</a>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <a href="#" className="hover:underline py-1">About</a>
+            <a href="#" className="hover:underline py-1">Privacy</a>
+            <a href="#" className="hover:underline py-1">Community Guidelines</a>
+            <a href="#" className="hover:underline py-1">Support</a>
           </div>
         </div>
       </footer>

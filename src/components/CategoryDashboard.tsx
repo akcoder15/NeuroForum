@@ -151,9 +151,9 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 text-left transition-colors duration-150">
+    <div className="max-w-4xl mx-auto px-4 py-5 sm:py-8 text-left transition-colors duration-150">
       {/* Category selector pill layout */}
-      <div className="mb-6">
+      <div className="mb-5 sm:mb-6">
         <span className="text-xs font-mono font-bold uppercase tracking-wider block mb-2 opacity-75">
           Select Topic Workspace:
         </span>
@@ -166,7 +166,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
                 setCurrentPage(1);
                 setIsComposing(false);
               }}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+              className={`px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                 activeCategory?.category_id === cat.category_id
                   ? "active-pill font-bold"
                   : "inactive-pill"
@@ -180,8 +180,8 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
 
       {/* Selected Category Header */}
       {activeCategory && (
-        <div className="forum-card p-6 rounded-lg mb-8 border-l-4 border-[#4A5B44] shadow-sm">
-          <h1 className="font-serif font-bold text-3xl tracking-tight mb-2 text-[#4A5B44]">
+        <div className="forum-card p-5 sm:p-6 rounded-lg mb-6 sm:mb-8 border-l-4 border-[#4A5B44] shadow-sm">
+          <h1 className="font-serif font-bold text-2xl sm:text-3xl tracking-tight mb-2 text-[#4A5B44]">
             {activeCategory.title}
           </h1>
           <p className="opacity-90 text-sm leading-relaxed mb-0">
@@ -191,14 +191,14 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
       )}
 
       {/* Actions line - Start compose button */}
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-serif font-bold text-2xl text-[#4A5B44]">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
+        <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#4A5B44]">
           Discussions
         </h2>
         {user && !isComposing && (
           <button
             onClick={() => setIsComposing(true)}
-            className="accent-btn px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            className="accent-btn min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Thread</span>
@@ -208,7 +208,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
 
       {/* COMPOSITION FORM BLOCK */}
       {isComposing && (
-        <div className="forum-card p-6 rounded-lg mb-8 border border-emerald-700/30">
+        <div className="forum-card p-5 sm:p-6 rounded-lg mb-6 sm:mb-8 border border-emerald-700/30">
           <h3 className="font-sans font-bold text-lg mb-4">
             Compose New Discussion Thread
           </h3>
@@ -269,11 +269,11 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
             )}
 
             {/* Buttons */}
-            <div className="flex items-center space-x-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="accent-btn px-4 py-2 rounded text-xs font-semibold cursor-pointer"
+                className="accent-btn w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded text-xs font-semibold cursor-pointer"
               >
                 {isSubmitting ? "Publishing..." : "Publish Thread"}
               </button>
@@ -283,7 +283,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
                   setIsComposing(false);
                   setError(null);
                 }}
-                className="secondary-btn px-4 py-2 rounded text-xs font-semibold cursor-pointer"
+                className="secondary-btn w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
@@ -311,21 +311,21 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
               <div
                 key={thread.thread_id}
                 onClick={() => !needsShield && selectThread(thread.thread_id)}
-                className={`forum-card p-8 rounded-lg shadow-sm border border-[#DFE0D2] transition-all duration-150 relative ${
+                className={`forum-card p-5 sm:p-8 rounded-lg shadow-sm border border-[#DFE0D2] transition-all duration-150 relative ${
                   needsShield ? "overflow-hidden" : "cursor-pointer hover:border-[#4A5B44]/60 hover:shadow-md"
                 }`}
               >
                 {/* Content Warning Shield Layer */}
                 {needsShield && (
                   <div 
-                    className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-[#EFF0E3]/90 backdrop-blur-[15px] border-2 border-dashed border-[#9C8EB9] rounded-lg"
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-[#EFF0E3]/90 backdrop-blur-[15px] border-2 border-dashed border-[#9C8EB9] rounded-lg"
                   >
-                    <p className="text-[#9C8EB9] font-bold mb-4 uppercase tracking-widest text-xs">
+                    <p className="text-[#9C8EB9] font-bold mb-3 sm:mb-4 uppercase tracking-widest text-xs">
                       Content Warning: {thread.content_warning_tag}
                     </p>
                     <button
                       onClick={(e) => handleRevealThread(thread.thread_id, e)}
-                      className="px-6 py-2 bg-[#9C8EB9] text-white rounded text-xs font-bold hover:brightness-110 cursor-pointer shadow-sm"
+                      className="min-h-[44px] sm:min-h-0 px-6 py-2 bg-[#9C8EB9] text-white rounded text-xs font-bold hover:brightness-110 cursor-pointer shadow-sm"
                     >
                       Reveal Content
                     </button>
@@ -381,11 +381,11 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
 
       {/* HARD NUMBERED PAGINATION BLOCK */}
       {settings.enable_pagination && paginationInfo.totalPages > 1 && (
-        <div className="border-t soft-border mt-8 pt-6 flex items-center justify-center space-x-2">
+        <div className="border-t soft-border mt-8 pt-6 flex flex-wrap items-center justify-center gap-2">
           <button
             onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
             disabled={currentPage === 1}
-            className="secondary-btn text-xs px-3 py-1.5 rounded font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            className="secondary-btn text-xs min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Previous
           </button>
@@ -396,7 +396,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
               <button
                 key={pageVal}
                 onClick={() => setCurrentPage(pageVal)}
-                className={`text-xs px-3 py-1.5 rounded font-mono ${
+                className={`text-xs min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 px-3 py-1.5 rounded font-mono ${
                   currentPage === pageVal ? "accent-btn" : "secondary-btn"
                 }`}
               >
@@ -408,7 +408,7 @@ export const CategoryDashboard: React.FC<CategoryDashboardProps> = ({ setPage, s
           <button
             onClick={() => setCurrentPage(prev => Math.min(paginationInfo.totalPages, prev + 1))}
             disabled={currentPage === paginationInfo.totalPages}
-            className="secondary-btn text-xs px-3 py-1.5 rounded font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+            className="secondary-btn text-xs min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
           >
             <span>Next Page</span>
           </button>

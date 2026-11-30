@@ -231,24 +231,24 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
   const totalPages = Math.ceil(rootPosts.length / postsPerPage) || 1;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 text-left transition-colors duration-150">
+    <div className="max-w-3xl mx-auto px-4 py-5 sm:py-8 text-left transition-colors duration-150">
       {/* Back button */}
       <button
         onClick={() => setPage("forum")}
-        className="secondary-btn mb-6 px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 cursor-pointer"
+        className="secondary-btn mb-5 sm:mb-6 min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 cursor-pointer"
       >
         <ChevronLeft className="w-4 h-4" />
         <span>Return to Forums</span>
       </button>
 
       {/* Main Thread Card Header */}
-      <div className="forum-card p-8 rounded-lg mb-8 border-b-2 border-[#4A5B44] shadow-sm">
+      <div className="forum-card p-5 sm:p-8 rounded-lg mb-6 sm:mb-8 border-b-2 border-[#4A5B44] shadow-sm">
         {thread.content_warning_tag && (
           <span className="bg-[#9C8EB9]/20 text-[#2B2F23] border border-[#9C8EB9]/30 px-2.5 py-1 rounded text-[10px] font-mono uppercase font-bold inline-block mb-3">
             CW: {thread.content_warning_tag}
           </span>
         )}
-        <h1 className="font-serif font-bold text-3xl md:text-4xl tracking-tight leading-tight text-[#4A5B44] mb-3">
+        <h1 className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-tight text-[#4A5B44] mb-3 break-words">
           {settings.font_style === "bionic_reading" ? (
             renderBionicReading(thread.title)
           ) : (
@@ -257,13 +257,13 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
         </h1>
         
         {/* Creator metadata */}
-        <div className="flex items-center space-x-2 text-xs opacity-80 border-t soft-border pt-3 mt-3">
-          <div className="w-6 h-6 rounded-full bg-[#4A5B44]/20 text-[#4A5B44] flex items-center justify-center font-bold text-[10px]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs opacity-80 border-t soft-border pt-3 mt-3">
+          <div className="w-6 h-6 rounded-full bg-[#4A5B44]/20 text-[#4A5B44] flex items-center justify-center font-bold text-[10px] shrink-0">
             {thread.creator_username?.substring(0, 2).toUpperCase()}
           </div>
-          <div>
+          <div className="flex flex-wrap items-center gap-x-1.5">
             <span className="font-semibold">{thread.creator_username}</span>
-            <span className="opacity-70 mx-1.5">•</span>
+            <span className="opacity-70">•</span>
             <span className="opacity-70">Started {new Date(thread.created_at).toLocaleString()}</span>
           </div>
         </div>
@@ -283,11 +283,11 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
             return (
               <div key={post.post_id} className="space-y-4">
                 {/* 1. Main Comment Row */}
-                <div className="forum-card p-8 rounded-lg relative shadow-sm border border-[#DFE0D2]">
+                <div className="forum-card p-5 sm:p-8 rounded-lg relative shadow-sm border border-[#DFE0D2]">
                   {/* Author Line */}
-                  <div className="flex items-center justify-between border-b soft-border pb-2.5 mb-3.5">
-                    <div className="flex items-center space-x-2 text-xs">
-                      <div className="w-5 h-5 rounded-full bg-[#4A5B44]/20 text-[#4A5B44] flex items-center justify-center font-bold text-[9px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b soft-border pb-2.5 mb-3.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <div className="w-5 h-5 rounded-full bg-[#4A5B44]/20 text-[#4A5B44] flex items-center justify-center font-bold text-[9px] shrink-0">
                         {post.author_username?.substring(0, 2).toUpperCase()}
                       </div>
                       <span className="font-semibold">{post.author_username}</span>
@@ -312,20 +312,20 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
 
                   {/* Reply and Delete Actions */}
                   {user && (
-                    <div className="mt-4 flex items-center justify-end space-x-2">
+                    <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
                       {post.author_id === user.user_id && (
                         confirmDeleteId === post.post_id ? (
-                          <div className="flex items-center space-x-1.5 animate-fade-in">
+                          <div className="flex flex-wrap items-center gap-1.5 animate-fade-in">
                             <span className="text-[10px] text-red-600 font-semibold mr-1">Are you sure?</span>
                             <button
                               onClick={() => handleDeletePost(post.post_id)}
-                              className="px-2.5 py-1 bg-red-600 text-white rounded text-xs font-semibold hover:bg-red-700 transition cursor-pointer"
+                              className="min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 bg-red-600 text-white rounded text-xs font-semibold hover:bg-red-700 transition cursor-pointer"
                             >
                               Yes, Delete
                             </button>
                             <button
                               onClick={() => setConfirmDeleteId(null)}
-                              className="secondary-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer"
+                              className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -333,7 +333,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                         ) : (
                           <button
                             onClick={() => setConfirmDeleteId(post.post_id)}
-                            className="secondary-btn px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 text-red-600 hover:bg-red-50 cursor-pointer"
+                            className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold flex items-center gap-1 text-red-600 hover:bg-red-50 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5 text-red-600" />
                             <span>Delete</span>
@@ -349,7 +349,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                             setReplyContent("");
                           }
                         }}
-                        className="secondary-btn px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                        className="secondary-btn min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded text-xs font-semibold flex items-center gap-1 cursor-pointer"
                       >
                         <Reply className="w-3.5 h-3.5" />
                         <span>Reply</span>
@@ -360,7 +360,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
 
                 {/* Inline nested reply box if active */}
                 {isReplying && (
-                  <div className="ml-8 p-4 rounded-lg bg-[#4A5B44]/5 border border-[#4A5B44]/10 space-y-3">
+                  <div className="ml-3 sm:ml-8 p-4 rounded-lg bg-[#4A5B44]/5 border border-[#4A5B44]/10 space-y-3">
                     <label htmlFor={`reply-text-${post.post_id}`} className="text-xs font-semibold block text-left">
                       Write nested reply to {post.author_username}
                     </label>
@@ -373,17 +373,17 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
                       placeholder={`Direct, helpful replies are appreciated...`}
                       className="w-full px-3 py-2 text-sm rounded bg-white outline-none"
                     />
-                    <div className="flex items-center space-x-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => handlePostComment(post.post_id, replyContent)}
                         disabled={isSubmitting}
-                        className="accent-btn px-3 py-1.5 rounded text-xs font-semibold"
+                        className="accent-btn min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded text-xs font-semibold"
                       >
                         {isSubmitting ? "Posting..." : "Submit Reply"}
                       </button>
                       <button
                         onClick={() => setActiveReplyToId(null)}
-                        className="secondary-btn px-3 py-1.5 rounded text-xs font-semibold"
+                        className="secondary-btn min-h-[40px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded text-xs font-semibold"
                       >
                         Cancel
                       </button>
@@ -393,14 +393,14 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
 
                 {/* 2. Nested Replies Display (1-level deep) */}
                 {replies.length > 0 && (
-                  <div className="ml-8 space-y-3 pl-3 border-l-2 soft-border">
+                  <div className="ml-3 sm:ml-8 space-y-3 pl-2.5 sm:pl-3 border-l-2 soft-border">
                     {replies.map((reply) => (
-                      <div key={reply.post_id} className="forum-card p-5 rounded-lg bg-[#4A5B44]/5 border border-[#DFE0D2] shadow-sm animate-fade-in">
+                      <div key={reply.post_id} className="forum-card p-4 sm:p-5 rounded-lg bg-[#4A5B44]/5 border border-[#DFE0D2] shadow-sm animate-fade-in">
                         {/* Author metadata */}
-                        <div className="flex items-center justify-between border-b soft-border pb-2 mb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b soft-border pb-2 mb-3">
                           <div className="flex items-center space-x-2 text-xs">
-                            <CornerDownRight className="w-3.5 h-3.5 text-[#4A5B44]" />
-                            <div className="w-4 h-4 rounded-full bg-[#4A5B44]/15 text-[#4A5B44] flex items-center justify-center font-bold text-[8px]">
+                            <CornerDownRight className="w-3.5 h-3.5 text-[#4A5B44] shrink-0" />
+                            <div className="w-4 h-4 rounded-full bg-[#4A5B44]/15 text-[#4A5B44] flex items-center justify-center font-bold text-[8px] shrink-0">
                               {reply.author_username?.substring(0, 2).toUpperCase()}
                             </div>
                             <span className="font-semibold">{reply.author_username}</span>
@@ -455,11 +455,11 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
 
       {/* HARD NUMBERED PAGINATION BLOCK FOR POSTS */}
       {settings.enable_pagination && totalPages > 1 && (
-        <div className="border-t soft-border mt-8 pt-6 flex items-center justify-center space-x-2">
+        <div className="border-t soft-border mt-8 pt-6 flex flex-wrap items-center justify-center gap-2">
           <button
             onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
             disabled={currentPage === 1}
-            className="secondary-btn text-xs px-2.5 py-1 rounded font-semibold disabled:opacity-50"
+            className="secondary-btn text-xs min-h-[40px] sm:min-h-0 px-2.5 py-1 rounded font-semibold disabled:opacity-50"
           >
             Previous
           </button>
@@ -469,7 +469,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
               <button
                 key={val}
                 onClick={() => setCurrentPage(val)}
-                className={`text-xs px-2.5 py-1 rounded font-mono ${
+                className={`text-xs min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 px-2.5 py-1 rounded font-mono ${
                   currentPage === val ? "accent-btn" : "secondary-btn"
                 }`}
               >
@@ -480,7 +480,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
           <button
             onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
             disabled={currentPage === totalPages}
-            className="secondary-btn text-xs px-2.5 py-1 rounded font-semibold disabled:opacity-50"
+            className="secondary-btn text-xs min-h-[40px] sm:min-h-0 px-2.5 py-1 rounded font-semibold disabled:opacity-50"
           >
             Next Page
           </button>
@@ -489,7 +489,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
 
       {/* NEW COMMENT/REPLY FORM (TOP-LEVEL) */}
       {user ? (
-        <div className="forum-card p-8 rounded-lg mt-8 border border-[#DFE0D2] shadow-sm">
+        <div className="forum-card p-5 sm:p-8 rounded-lg mt-6 sm:mt-8 border border-[#DFE0D2] shadow-sm">
           <h3 className="font-serif font-bold text-lg mb-3 flex items-center gap-1.5 text-[#4A5B44]">
             <MessageSquare className="w-5 h-5 text-[#4A5B44]" />
             Write Top-level Comment
@@ -519,7 +519,7 @@ export const DiscussionThread: React.FC<DiscussionThreadProps> = ({ threadId, se
               id="submit-comment-btn"
               type="submit"
               disabled={isSubmitting || !newComment.trim()}
-              className="accent-btn px-4 py-2 rounded text-xs font-semibold cursor-pointer"
+              className="accent-btn w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 rounded text-xs font-semibold cursor-pointer"
             >
               {isSubmitting ? "Posting..." : "Publish Comment"}
             </button>

@@ -57,13 +57,13 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
       {/* Modal Card */}
       <div 
-        className="forum-card w-full max-w-md p-8 rounded-xl shadow-lg relative border border-[#DFE0D2] overflow-y-auto max-h-[90vh]"
+        className="forum-card w-full max-w-md p-5 sm:p-8 rounded-xl shadow-lg relative border border-[#DFE0D2] overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 opacity-70 hover:opacity-100 transition"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/5 opacity-70 hover:opacity-100 transition cursor-pointer"
           aria-label="Close popup"
         >
           <X className="w-5 h-5 text-[#4A5B44]" />
@@ -132,12 +132,12 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
                 required
-                className="w-full px-3 py-2 pr-10 rounded-md font-sans text-sm outline-none"
+                className="w-full px-3 py-2.5 sm:py-2 pr-11 rounded-md font-sans text-sm outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-2 text-slate-500 hover:text-slate-700"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-500 hover:text-slate-700"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -173,7 +173,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ isOpen, onClose, onSuc
           <button
             type="submit"
             disabled={isLoading}
-            className="accent-btn w-full py-2.5 rounded-md font-semibold text-sm transition duration-150 flex items-center justify-center cursor-pointer"
+            className="accent-btn w-full min-h-[44px] py-2.5 rounded-md font-semibold text-sm transition duration-150 flex items-center justify-center cursor-pointer"
           >
             {isLoading ? (isRegister ? "Registering..." : "Signing In...") : (isRegister ? "Create Account" : "Sign In")}
           </button>

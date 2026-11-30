@@ -49,10 +49,10 @@ export const AccessibilityDashboard: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 text-left transition-colors duration-150">
-      <div className="mb-8 border-b soft-border pb-6">
-        <h1 className="font-serif font-bold text-3xl md:text-4xl tracking-tight mb-2 flex items-center gap-2 text-[#4A5B44]">
-          <Sliders className="w-8 h-8 text-[#4A5B44]" />
+    <div className="max-w-4xl mx-auto px-4 py-5 sm:py-8 text-left transition-colors duration-150">
+      <div className="mb-6 sm:mb-8 border-b soft-border pb-5 sm:pb-6">
+        <h1 className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight mb-2 flex items-center gap-2 text-[#4A5B44]">
+          <Sliders className="w-6 h-6 sm:w-8 sm:h-8 text-[#4A5B44] shrink-0" />
           Accessibility Dashboard
         </h1>
         <p className="opacity-90 text-sm">
@@ -60,10 +60,10 @@ export const AccessibilityDashboard: React.FC = () => {
         </p>
       </div>
 
-      <form onSubmit={handleSave} className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <form onSubmit={handleSave} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
         {/* Settings options (Left panel) */}
         <div className="md:col-span-6 space-y-6">
-          <div className="forum-card p-6 rounded-lg space-y-6 border border-[#DFE0D2] shadow-sm">
+          <div className="forum-card p-5 sm:p-6 rounded-lg space-y-6 border border-[#DFE0D2] shadow-sm">
             <h2 className="font-serif font-bold text-xl flex items-center gap-2 border-b soft-border pb-2.5 text-[#4A5B44]">
               <Type className="w-5 h-5 text-[#4A5B44]" />
               Visual controls
@@ -172,7 +172,7 @@ export const AccessibilityDashboard: React.FC = () => {
             {/* 3. Animation Controls */}
             <div className="space-y-2">
               <label className="text-sm font-semibold block">Motion Controls</label>
-              <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-900/30 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/30 p-3 sm:p-2.5 rounded border border-slate-200 dark:border-slate-800">
                 <div className="text-xs">
                   <span className="block font-semibold">Suppress All Animations</span>
                   <span className="opacity-80">Stops motion and transition flashing</span>
@@ -186,7 +186,7 @@ export const AccessibilityDashboard: React.FC = () => {
                     setDisableAnimations(val);
                     handleApplyChanges(themeMode, fontStyle, val, enablePagination);
                   }}
-                  className="w-4 h-4 rounded text-[#4A5B44] cursor-pointer"
+                  className="w-5 h-5 sm:w-4 sm:h-4 shrink-0 rounded text-[#4A5B44] cursor-pointer"
                 />
               </div>
             </div>
@@ -194,7 +194,7 @@ export const AccessibilityDashboard: React.FC = () => {
             {/* 4. Pagination */}
             <div className="space-y-2">
               <label className="text-sm font-semibold block">Layout Page Dividers</label>
-              <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-900/30 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/30 p-3 sm:p-2.5 rounded border border-slate-200 dark:border-slate-800">
                 <div className="text-xs">
                   <span className="block font-semibold">Enable Hard Numbered Pages</span>
                   <span className="opacity-80">Disables long scroll feeds to prevent fatigue</span>
@@ -208,7 +208,7 @@ export const AccessibilityDashboard: React.FC = () => {
                     setEnablePagination(val);
                     handleApplyChanges(themeMode, fontStyle, disableAnimations, val);
                   }}
-                  className="w-4 h-4 rounded text-[#4A5B44] cursor-pointer"
+                  className="w-5 h-5 sm:w-4 sm:h-4 shrink-0 rounded text-[#4A5B44] cursor-pointer"
                 />
               </div>
             </div>
@@ -218,14 +218,16 @@ export const AccessibilityDashboard: React.FC = () => {
         {/* Dynamic Preview Sandbox & Bio Edit (Right panel) */}
         <div className="md:col-span-6 space-y-6 text-left">
           {/* Real-time Sandbox */}
-          <div className="forum-card p-6 rounded-lg min-h-[180px] flex flex-col justify-between relative border border-[#DFE0D2] shadow-sm">
-            <span className="absolute top-3 right-3 text-[9px] font-mono opacity-70 bg-[#4A5B44]/10 text-[#4A5B44] px-2.5 py-1 rounded font-bold uppercase tracking-wider">
-              Real-time Preview Sandbox
-            </span>
-            <div className="space-y-3 mt-4">
-              <h3 className="font-serif font-bold text-xl leading-tight text-[#4A5B44]">
-                Preview Headings Layout
-              </h3>
+          <div className="forum-card p-5 sm:p-6 rounded-lg min-h-[180px] flex flex-col justify-between border border-[#DFE0D2] shadow-sm">
+            <div className="space-y-3">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 className="font-serif font-bold text-xl leading-tight text-[#4A5B44]">
+                  Preview Headings Layout
+                </h3>
+                <span className="self-start sm:self-auto shrink-0 text-[9px] font-mono opacity-70 bg-[#4A5B44]/10 text-[#4A5B44] px-2.5 py-1 rounded font-bold uppercase tracking-wider">
+                  Real-time Preview Sandbox
+                </span>
+              </div>
               <p className="text-xs leading-relaxed max-w-[65ch]">
                 {fontStyle === "bionic_reading" ? (
                   <>
@@ -248,7 +250,7 @@ export const AccessibilityDashboard: React.FC = () => {
           </div>
 
           {/* User communication bio block */}
-          <div className="forum-card p-6 rounded-lg space-y-4 border border-[#DFE0D2] shadow-sm">
+          <div className="forum-card p-5 sm:p-6 rounded-lg space-y-4 border border-[#DFE0D2] shadow-sm">
             <h2 className="font-serif font-bold text-xl flex items-center gap-2 border-b soft-border pb-2 text-[#4A5B44]">
               <Layout className="w-5 h-5 text-[#4A5B44]" />
               Communication Bio
