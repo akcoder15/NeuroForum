@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akcoder15.github.io/NeuroForum/sitemap.xml
